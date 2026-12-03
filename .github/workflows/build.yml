@@ -73,9 +73,8 @@ jobs:
         with:
           repository: ${{ env.SOURCE_REPO }}
           ref: ${{ inputs.commit_sha }}
-          # Either a read-only deploy key or a read-only fine-grained PAT.
+          # Read-only deploy key on the source repo.
           ssh-key: ${{ secrets.SOURCE_DEPLOY_KEY }}
-          token: ${{ secrets.SOURCE_TOKEN }}
           persist-credentials: false
 
       - name: Set up Xcode version
