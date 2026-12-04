@@ -64,7 +64,9 @@ jobs:
   deploy-ios:
     name: iOS
     needs: validate
-    runs-on: macos-latest
+    # Xcode 27 (iOS 27 SDK): App Store Connect requires it from April 2027
+    # (ITMS-90725). macos-latest only has Xcode 26.
+    runs-on: xcode-27
     environment: release
     timeout-minutes: 90
     steps:
